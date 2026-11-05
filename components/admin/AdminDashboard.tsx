@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import EmailBody from './EmailBody';
+import KycManagement from './KycManagement';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 
@@ -62,6 +63,7 @@ export default function AdminDashboard() {
   const [section,setSection] = useState('dashboard'); const [session,setSession] = useState<Session|null>(null);
   const [data,setData] = useState<any>(null); const [loading,setLoading] = useState(true); const [error,setError] = useState('');
   const [menu,setMenu] = useState(false); const [search,setSearch] = useState('');
+  const [kycRefresh,setKycRefresh] = useState(0);
   const [crm,setCrm] = useState<any>(null);
   const [newMailNotice,setNewMailNotice] = useState('');
   const [unreadMail,setUnreadMail] = useState(0);
@@ -70,6 +72,7 @@ export default function AdminDashboard() {
     setLoading(true); setError('');
     try {
       let result:any;
+      if (section === 'kyc') {setKycRefresh(value => value + 1); setLoading(false); return;}
       if (section === 'dashboard') result = await api('overview');
       else if (section === 'telecom') {
         const resources = ['system-health','metrics','calls','providers','numbers','assignments','cdrs','rates','webhook-events','fraud-alerts'];
@@ -138,7 +141,7 @@ export default function AdminDashboard() {
     <section className="admin-main">
       <header className="admin-topbar"><button className="menu-button" onClick={()=>setMenu(true)}>☰</button><div className="global-search">⌕ <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search current section…" /></div><div className="admin-identity"><span><b>{session?.first_name || 'Admin'} {session?.last_name}</b><small>{session?.is_superuser?'Super Admin':'Administrator'}</small></span><div className="avatar">{session?.first_name?.[0] || 'A'}</div><button onClick={logout}>Log out</button></div></header>
       <div className="admin-content"><div className="page-heading"><div><h1>{title?.[0]}</h1><p>{title?.[1]}</p></div><button className="refresh" onClick={load}>↻ Refresh</button></div>{newMailNotice&&section==='inbox'&&<button className="new-mail-notice" onClick={()=>setNewMailNotice('')}>✉ {newMailNotice}<span>×</span></button>}
-        {loading ? <div className="loading-grid">{[1,2,3,4].map(i=><i key={i}/>)}</div> : error ? <div className="error-panel"><b>Could not load this section</b><span>{error}</span><button onClick={load}>Try again</button></div> : section==='dashboard' ? <Dashboard data={data}/> : <Section section={section} data={data} crm={crm} reload={section==='inbox'?refreshMailbox:load} toggleUser={toggleUser}/>}
+        {section==='kyc' ? (session && <KycManagement search={search} isSuperuser={session.is_superuser} refreshKey={kycRefresh}/>) : loading ? <div className="loading-grid">{[1,2,3,4].map(i=><i key={i}/>)}</div> : error ? <div className="error-panel"><b>Could not load this section</b><span>{error}</span><button onClick={load}>Try again</button></div> : section==='dashboard' ? <Dashboard data={data}/> : <Section section={section} data={data} crm={crm} reload={section==='inbox'?refreshMailbox:load} toggleUser={toggleUser}/>}
       </div>
     </section>
   </main>;
