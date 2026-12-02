@@ -9,7 +9,7 @@ const columns = [
   ['Product', [['Messages', '/features'], ['Calls', '/features'], ['Connectivity', '/features#connectivity'], ['Wallet', '/features'], ['Ben', '/features'], ['Feed', '/features']]],
   ['Business', [['For Businesses', '/business'], ['Telecom Partnerships', '/business/partnerships'], ['Technology/API', '/business'], ['Contact Us', '/contact']]],
   ['Company', [['About', '/about'], ['Careers', '/careers'], ['Press', '/press'], ['Blog', '/blog']]],
-  ['Legal', [['Privacy Policy', '/privacy'], ['Cookie Policy', '/cookie-policy'], ['Terms & Conditions', '/terms'], ['Refund Policy', '/refund-policy'], ['Account deletion', '/account-deletion']]],
+  ['Legal', [['Privacy Policy', '/privacy'], ['Cookie Policy', '/cookie-policy'], ['Terms of Service', '/terms-of-service'], ['Refund Policy', '/refund-policy'], ['Account deletion', '/account-deletion']]],
 ] as const;
 
 const storeButtonStyle: React.CSSProperties = {

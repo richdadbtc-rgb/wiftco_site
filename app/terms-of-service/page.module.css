@@ -1,0 +1,32 @@
+.main { padding: 48px 0 88px; }
+.notice { display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 20px 24px; margin-bottom: 42px; border: 1px solid #e5e7eb; border-radius: 16px; background: #f6f1ff; color: #5f5d70; font-size: 14px; line-height: 1.7; }
+.notice strong { color: #1a1a2e; }
+.layout { display: grid; grid-template-columns: minmax(190px, 240px) minmax(0, 1fr); gap: 56px; align-items: start; }
+.contents { position: sticky; top: 96px; padding: 22px; border: 1px solid #e5e7eb; border-radius: 16px; background: #fafafb; }
+.contents h2 { margin: 0 0 14px; font-size: 16px; color: #1a1a2e; }
+.contents ol { margin: 0; padding-left: 18px; color: #6b7280; }
+.contents li + li { margin-top: 9px; }
+.contents a { color: #5f5d70; font-size: 13px; line-height: 1.55; text-decoration: none; }
+.contents a:hover, .textLink:hover, .relatedLinks a:hover, .contact a:hover { text-decoration: underline; }
+.contents a:focus-visible, .textLink:focus-visible, .relatedLinks a:focus-visible, .contact a:focus-visible { outline: 2px solid #5e17eb; outline-offset: 4px; border-radius: 2px; }
+.article { min-width: 0; }
+.section { padding: 28px 0; border-top: 1px solid #e5e7eb; scroll-margin-top: 96px; overflow-wrap: anywhere; }
+.section:first-child { padding-top: 0; border-top: 0; }
+.section h2 { margin: 0 0 14px; font-size: 23px; line-height: 1.35; letter-spacing: -0.4px; }
+.section p { margin: 0 0 14px; color: #6b7280; font-size: 15.5px; line-height: 1.8; }
+.section p:last-child { margin-bottom: 0; }
+.textLink, .relatedLinks a, .contact a { color: #5e17eb; font-weight: 600; text-decoration: none; }
+.relatedLinks { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+.contact address { display: grid; gap: 10px; color: #6b7280; font-size: 14px; font-style: normal; line-height: 1.7; }
+@media (max-width: 850px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .contents { position: static; }
+  .contents ol { columns: 2; column-gap: 30px; }
+  .contents li { break-inside: avoid; }
+}
+@media (max-width: 480px) {
+  .main { padding-top: 30px; }
+  .notice { padding: 18px; margin-bottom: 28px; }
+  .contents ol { columns: 1; }
+  .section h2 { font-size: 21px; }
+}
