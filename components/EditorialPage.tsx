@@ -2,14 +2,20 @@ import Nav from './Nav';
 import Footer from './Footer';
 import Container from './Container';
 import Link from 'next/link';
-
-export type EditorialItem={title:string;body:string;tag?:string};
-const heroImages:Record<string,{src:string;alt:string}>={
-  PRODUCT:{src:'/people/product-call.png',alt:'A Nigerian woman enjoying a phone conversation'},
-  PLANS:{src:'/people/plans-early-access.png',alt:'A Nigerian man using his phone in a cafe'},
-  'BUSINESS & TECHNOLOGY':{src:'/people/partnership-team.png',alt:'Nigerian technology leaders discussing a partnership'},
-  'SECURITY BY DESIGN':{src:'/people/security-engineers.png',alt:'Nigerian engineers reviewing platform security'},
-  'ABOUT WIFTCO':{src:'/people/about-team.png',alt:'The spirit of a collaborative Nigerian product team'},
-  'PRESS & MEDIA':{src:'/people/press-interview.png',alt:'A Nigerian technology leader in a media conversation'},
-};
-export default function EditorialPage({eyebrow,title,intro,items,cta}:{eyebrow:string;title:string;intro:string;items:EditorialItem[];cta?:{label:string;href:string}}){const image=heroImages[eyebrow]||heroImages.PRODUCT;return <main className="marketing-page"><Nav/><section className="hero-section editorial-hero"><Container><div className="editorial-hero-grid"><div><span className="eyebrow">{eyebrow}</span><h1>{title}</h1><p className="hero-lead">{intro}</p>{cta&&<Link href={cta.href} className="button primary" style={{marginTop:28}}>{cta.label}</Link>}<p className="human-note">Built thoughtfully in Nigeria, for everyday moments that matter.</p></div><figure className="people-hero"><img src={image.src} alt={image.alt}/><figcaption>Technology feels better when it starts with people.</figcaption></figure></div></Container></section><section className="section"><Container><div className="feature-grid">{items.map(item=><article className="feature-card" key={item.title}>{item.tag&&<span className="status-tag">{item.tag}</span>}<h2 style={{fontSize:25,margin:'28px 0 12px'}}>{item.title}</h2><p>{item.body}</p></article>)}</div></Container></section><Footer/></main>}
+import { IcoBolt, IcoBot, IcoChat, IcoGlobe, IcoPhone, IcoShield, IcoWallet } from './icons';
+export type EditorialItem = { title: string; body: string; tag?: string };
+const images: Record<string,string> = { PRODUCT:'product-call', PLANS:'plans-early-access', 'BUSINESS & TECHNOLOGY':'partnership-team', 'SECURITY BY DESIGN':'security-engineers', 'ABOUT WIFTCO':'about-team', 'PRESS & MEDIA':'press-interview' };
+function iconFor(title:string) {
+  if (/Ben|AI|assistant/i.test(title)) return IcoBot;
+  if (/voice|call|video/i.test(title)) return IcoPhone;
+  if (/message|conversation|community/i.test(title)) return IcoChat;
+  if (/wallet|transaction|service|payment/i.test(title)) return IcoWallet;
+  if (/security|privacy|fraud|control/i.test(title)) return IcoShield;
+  return IcoGlobe;
+}
+export default function EditorialPage({eyebrow,title,intro,items,cta}:{eyebrow:string;title:string;intro:string;items:EditorialItem[];cta?:{label:string;href:string}}){
+  return <main className="wf-public wf-editorial"><Nav/>
+    <section className="wf-inner-hero"><Container><div className="wf-inner-grid"><div><span className="wf-kicker"><IcoBolt size={18}/>{eyebrow}</span><h1>{title}</h1><p>{intro}</p>{cta&&<Link href={cta.href} className="wf-button wf-button-white">{cta.label}</Link>}</div><figure className="wf-inner-photo"><img src={`/people/${images[eyebrow]||'product-call'}.png`} alt={eyebrow==='PRODUCT'?'A woman enjoying a phone conversation':`People at the heart of ${eyebrow.toLowerCase()}`} fetchPriority="high"/><figcaption>More services. More possibilities.</figcaption></figure></div></Container></section>
+    <section className="wf-page-section"><Container><div className="wf-editorial-grid">{items.map(item=>{const Icon=iconFor(item.title);return <article className="wf-info-card" key={item.title} id={/connectivity/i.test(item.title)?'connectivity':undefined}><div className="wf-card-top"><span className="wf-icon"><Icon size={28}/></span>{item.tag&&<span className="wf-badge">{item.tag}</span>}</div><h2>{item.title}</h2><p>{item.body}</p></article>})}</div></Container></section>
+    <section className="wf-small-cta"><Container><div><span className="wf-label">KEEP EXPLORING</span><h2>A little more Wiftco.<br/>A little more possibility.</h2></div><Link className="wf-button wf-button-purple" href={cta?.href||'/download'}>{cta?.label||'Explore the app'}</Link></Container></section><Footer/></main>;
+}

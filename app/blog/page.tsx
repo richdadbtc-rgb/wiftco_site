@@ -8,6 +8,7 @@ import Avatar from '@/components/Avatar';
 import WBtn from '@/components/WBtn';
 import PhoneMockup from '@/components/PhoneMockup';
 import { SC } from '@/lib/tokens';
+import { IcoBot, IcoBolt, IcoChat, IcoGlobe, IcoShield, IcoWallet } from '@/components/icons';
 import { useResponsive } from '@/lib/useResponsive';
 
 const FEATURED = {
@@ -32,7 +33,7 @@ export default function BlogPage() {
   const { isMobile } = useResponsive();
 
   return (
-    <div style={{ fontFamily: SC.font, color: SC.ink }}>
+    <div className="wf-public wf-blog-page" style={{ fontFamily: SC.font, color: SC.ink }}>
       <Nav />
       <PageHeader
         eyebrow="BLOG"
@@ -43,7 +44,7 @@ export default function BlogPage() {
       {/* Featured */}
       <div style={{ padding: '60px 0 32px', background: '#fff' }}>
         <Container>
-          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1.2fr 1fr', gap: 40, background: SC.purpleGradDiag, color: '#fff', borderRadius: 24, padding: isMobile ? 24 : 40, position: 'relative', overflow: 'hidden' }}>
+          <div className="wf-blog-feature" style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1.2fr 1fr', gap: 40, background: SC.purpleGradDiag, color: '#fff', borderRadius: 24, padding: isMobile ? 24 : 40, position: 'relative', overflow: 'hidden' }}>
             <div style={{ position: 'absolute', bottom: -40, right: -40, opacity: 0.10 }}>
               <svg width="320" height="320" viewBox="0 0 24 24"><path d="M13.5 2L4 14h6l-1.5 8L19 10h-6l.5-8z" fill="#fff" /></svg>
             </div>
@@ -95,9 +96,9 @@ export default function BlogPage() {
         <Container>
           <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)', gap: 20 }}>
             {POSTS.map((p, i) => (
-              <article key={i} style={{ background: '#FAFAFB', borderRadius: 16, padding: 24, border: `1px solid ${SC.hairline}`, cursor: 'pointer' }}>
+              <article className="wf-blog-card" key={i} style={{ background: '#FAFAFB', borderRadius: 16, padding: 24, border: `1px solid ${SC.hairline}`, cursor: 'pointer' }}>
                 <div style={{ height: 140, borderRadius: 12, background: p.bg, marginBottom: 20, display: 'flex', alignItems: 'center', justifyContent: 'center', color: SC.muted, fontFamily: 'ui-monospace, monospace', fontSize: 11 }}>
-                  [ hero image · 1200×800 ]
+                  {React.createElement([IcoBolt, IcoChat, IcoWallet, IcoGlobe, IcoBot, IcoShield][i], {size: 56})}
                 </div>
                 <div style={{ fontSize: 10.5, fontWeight: 700, color: SC.primary, letterSpacing: 1.2 }}>{p.cat}</div>
                 <h3 style={{ margin: '8px 0 12px', fontSize: 18, fontWeight: 700, letterSpacing: -0.4, lineHeight: 1.25 }}>{p.title}</h3>

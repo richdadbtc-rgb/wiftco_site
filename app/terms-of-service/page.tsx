@@ -86,7 +86,7 @@ const sections: LegalSection[] = [
 
 export default function TermsOfServicePage() {
   return (
-    <div style={{ fontFamily: SC.font, color: SC.ink, background: SC.card }}>
+    <div className="wf-public wf-document" style={{ fontFamily: SC.font, color: SC.ink, background: SC.card }}>
       <Nav />
       <PageHeader eyebrow="LEGAL" title="Terms of Service" subtitle="Understand your responsibilities and rights when using Wiftco’s website, app and digital services." />
       <main className={styles.main}>

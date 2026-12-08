@@ -21,7 +21,7 @@ const steps = [
 
 export default function AccountDeletionPage() {
   return (
-    <div style={{ fontFamily: SC.font, color: SC.ink, background: '#fff' }}>
+    <div className="wf-public wf-document" style={{ fontFamily: SC.font, color: SC.ink, background: '#fff' }}>
       <Nav />
       <PageHeader eyebrow="PRIVACY REQUEST" title="Delete your Wiftco account." subtitle="You can request closure of your account and deletion of the personal data associated with it." />
       <main style={{ padding: '72px 0 90px' }}>

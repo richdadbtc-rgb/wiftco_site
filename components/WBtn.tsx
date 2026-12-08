@@ -16,9 +16,9 @@ interface WBtnProps {
 
 export default function WBtn({ variant = 'primary', size = 'md', children, style = {}, onClick, type = 'button', disabled }: WBtnProps) {
   const sizes = {
-    sm: { padding: '8px 16px', fontSize: 13, borderRadius: 10 },
-    md: { padding: '12px 22px', fontSize: 14, borderRadius: 12 },
-    lg: { padding: '16px 30px', fontSize: 15.5, borderRadius: 14 },
+    sm: { padding: '8px 16px', fontSize: 13, borderRadius: 100 },
+    md: { padding: '12px 22px', fontSize: 14, borderRadius: 100 },
+    lg: { padding: '16px 30px', fontSize: 15.5, borderRadius: 100 },
   }[size];
 
   const variants: Record<Variant, React.CSSProperties> = {

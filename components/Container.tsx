@@ -9,10 +9,9 @@ interface ContainerProps {
 
 export default function Container({ children, style = {}, w }: ContainerProps) {
   return (
-    <div style={{
+    <div className="wf-container" style={{
       maxWidth: w || WEB.maxW,
       margin: '0 auto',
-      padding: '0 56px',
       ...style,
     }}>
       {children}

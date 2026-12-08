@@ -33,11 +33,11 @@ export default function HelpPage() {
   const { isMobile } = useResponsive();
 
   return (
-    <div style={{ fontFamily: SC.font, color: SC.ink }}>
+    <div className="wf-public wf-help-page" style={{ fontFamily: SC.font, color: SC.ink }}>
       <Nav />
 
       {/* Hero with search */}
-      <div style={{ padding: isMobile ? '56px 0 40px' : '80px 0 60px', background: 'linear-gradient(180deg, #FAFAFB 0%, #F3EEFE 100%)', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
+      <div className="wf-custom-hero" style={{ padding: isMobile ? '56px 0 40px' : '80px 0 60px', background: 'linear-gradient(180deg, #FAFAFB 0%, #F3EEFE 100%)', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
         <Container>
           <div style={{ fontSize: 12, fontWeight: 700, color: SC.primary, letterSpacing: 2 }}>HELP CENTER</div>
           <h1 style={{ margin: '14px 0 14px', fontSize: isMobile ? 36 : 56, fontWeight: 800, letterSpacing: isMobile ? -1.2 : -2 }}>How can we help?</h1>
@@ -53,7 +53,8 @@ export default function HelpPage() {
                     <IcoSearch size={20} />
                   </div>
                   <input
-                    type="text"
+                    type="search"
+                    aria-label="Search help articles"
                     value={query}
                     onChange={e => setQuery(e.target.value)}
                     placeholder="Search articles..."
@@ -68,7 +69,8 @@ export default function HelpPage() {
                   <IcoSearch size={20} />
                 </div>
                 <input
-                  type="text"
+                  type="search"
+                  aria-label="Search help articles"
                   value={query}
                   onChange={e => setQuery(e.target.value)}
                   placeholder="Try &quot;how to send money&quot; or &quot;my eSIM isn't activating&quot;"
@@ -96,7 +98,7 @@ export default function HelpPage() {
           <h2 style={{ margin: '0 0 24px', fontSize: 24, fontWeight: 800, letterSpacing: -0.6 }}>Browse by topic</h2>
           <div style={{ display: 'grid', gridTemplateColumns: isMobile ? 'repeat(2, 1fr)' : 'repeat(3, 1fr)', gap: 16 }}>
             {CATEGORIES.map((c, i) => (
-              <div key={i} style={{ padding: isMobile ? 16 : 24, background: '#FAFAFB', borderRadius: 16, border: `1px solid ${SC.hairline}`, display: 'flex', gap: 16, alignItems: 'center', cursor: 'pointer' }}>
+              <div className="wf-topic-card" key={i} style={{ padding: isMobile ? 16 : 24, background: '#FAFAFB', borderRadius: 16, border: `1px solid ${SC.hairline}`, display: 'flex', gap: 16, alignItems: 'center', cursor: 'pointer' }}>
                 <div style={{ width: 52, height: 52, borderRadius: 14, background: `${c.color}1A`, color: c.color, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                   <c.ico size={24} />
                 </div>

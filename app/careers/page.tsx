@@ -5,6 +5,7 @@ import Footer from '@/components/Footer';
 import Container from '@/components/Container';
 import CTABand from '@/components/CTABand';
 import { SC } from '@/lib/tokens';
+import { IcoGlobe, IcoWallet, IcoBolt, IcoShield } from '@/components/icons';
 import Link from 'next/link';
 import { useResponsive } from '@/lib/useResponsive';
 
@@ -32,11 +33,11 @@ export default function CareersPage() {
   const { isMobile } = useResponsive();
 
   return (
-    <div style={{ fontFamily: SC.font, color: SC.ink }}>
+    <div className="wf-public wf-careers-page" style={{ fontFamily: SC.font, color: SC.ink }}>
       <Nav />
 
       {/* Hero */}
-      <div style={{ background: 'linear-gradient(180deg, #FAFAFB 0%, #F3EEFE 100%)', padding: isMobile ? '60px 0 48px' : '88px 0 72px', position: 'relative', overflow: 'hidden' }}>
+      <div className="wf-custom-hero" style={{ background: 'linear-gradient(180deg, #FAFAFB 0%, #F3EEFE 100%)', padding: isMobile ? '60px 0 48px' : '88px 0 72px', position: 'relative', overflow: 'hidden' }}>
         <div style={{ position: 'absolute', top: -100, right: -100, width: 400, height: 400, borderRadius: '50%', background: 'radial-gradient(circle, rgba(94,23,235,0.10), transparent 70%)' }} />
         <Container>
           <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1.2fr 1fr', gap: isMobile ? 40 : 60, alignItems: 'center', position: 'relative' }}>
@@ -63,8 +64,8 @@ export default function CareersPage() {
             {/* Values — shown below on mobile */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               {VALUES.map((v, i) => (
-                <div key={i} style={{ padding: 18, background: '#fff', borderRadius: 14, border: `1px solid ${SC.hairline}`, boxShadow: SC.shadowSoft }}>
-                  <div style={{ fontSize: 14, fontWeight: 700 }}>{v.emoji} {v.title}</div>
+                <div className="wf-value-card" key={i} style={{ padding: 18, background: '#fff', borderRadius: 14, border: `1px solid ${SC.hairline}`, boxShadow: SC.shadowSoft }}>
+                  <div style={{ fontSize: 14, fontWeight: 700 }}><span className="wf-value-icon">{React.createElement([IcoGlobe, IcoWallet, IcoBolt, IcoShield][i], {size: 24})}</span>{v.title}</div>
                   <div style={{ fontSize: 12.5, color: SC.muted, marginTop: 4 }}>{v.desc}</div>
                 </div>
               ))}
@@ -97,7 +98,7 @@ export default function CareersPage() {
             {ROLES.map((r, i) => (
               isMobile ? (
                 // Simplified mobile row: team / title / apply
-                <div key={i} style={{
+                <div className="wf-role-row" key={i} style={{
                   display: 'grid', gridTemplateColumns: '1fr auto',
                   gap: 12, padding: '16px 20px', background: '#FAFAFB',
                   borderRadius: 14, border: `1px solid ${SC.hairline}`,
@@ -110,7 +111,7 @@ export default function CareersPage() {
                   <div style={{ color: SC.primary, fontSize: 13, fontWeight: 700, cursor: 'pointer', whiteSpace: 'nowrap' }}>Apply →</div>
                 </div>
               ) : (
-                <div key={i} style={{
+                <div className="wf-role-row" key={i} style={{
                   display: 'grid', gridTemplateColumns: '110px 1fr 1fr auto auto',
                   gap: 24, padding: '20px 24px', background: '#FAFAFB',
                   borderRadius: 14, border: `1px solid ${SC.hairline}`,

@@ -23,7 +23,7 @@ const details = [
 
 export default function ContactPage() {
   return (
-    <div style={{ fontFamily: SC.font, color: SC.ink, background: '#fff' }}>
+    <div className="wf-public wf-document" style={{ fontFamily: SC.font, color: SC.ink, background: '#fff' }}>
       <Nav />
       <PageHeader eyebrow="CONTACT WIFTCO" title="We’re here to help." subtitle="Contact Wiftco Tech Services about your account, a transaction, digital services or general support." />
       <main style={{ padding: '72px 0 90px' }}>

@@ -115,7 +115,7 @@ const details = [
 
 export default function CookiePolicyPage() {
   return (
-    <div style={{ fontFamily: SC.font, color: SC.ink, background: '#fff' }}>
+    <div className="wf-public wf-document" style={{ fontFamily: SC.font, color: SC.ink, background: '#fff' }}>
       <Nav />
       <PageHeader
         eyebrow="LEGAL & PRIVACY"

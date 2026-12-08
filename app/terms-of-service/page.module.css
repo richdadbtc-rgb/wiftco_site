@@ -30,3 +30,10 @@
   .contents ol { columns: 1; }
   .section h2 { font-size: 21px; }
 }
+.main { background:linear-gradient(180deg,#f8f5ff,#fff 460px); }
+.notice { border-color:#e9dff7; border-radius:24px; background:linear-gradient(120deg,#eee5ff,#e8f9f0); }
+.contents { border-radius:24px; background:#fff; border-color:#eee7f6; box-shadow:0 12px 40px #32136008; }
+.contents a { font-size:14px; }
+.article { padding:32px; border:1px solid #eee7f6; border-radius:28px; background:#fff; }
+.section p { font-size:16px; }
+@media(max-width:600px){.article{padding:24px 20px}.layout{gap:24px}}

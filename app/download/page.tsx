@@ -13,11 +13,11 @@ export default function DownloadPage() {
   const [iosNotice, setIosNotice] = useState(false);
 
   return (
-    <div style={{ fontFamily: SC.font, color: SC.ink }}>
+    <div className="wf-public wf-download-page" style={{ fontFamily: SC.font, color: SC.ink }}>
       <Nav />
 
       {/* Dark hero */}
-      <div style={{ background: SC.purpleDeepGrad, color: '#fff', padding: isMobile ? '60px 0 72px' : '80px 0 100px', position: 'relative', overflow: 'hidden' }}>
+      <div className="wf-custom-hero" style={{ background: SC.purpleDeepGrad, color: '#fff', padding: isMobile ? '60px 0 72px' : '80px 0 100px', position: 'relative', overflow: 'hidden' }}>
         <div style={{ position: 'absolute', top: -60, right: -60, opacity: 0.08 }}>
           <svg width="400" height="400" viewBox="0 0 24 24"><path d="M13.5 2L4 14h6l-1.5 8L19 10h-6l.5-8z" fill="#fff" /></svg>
         </div>
@@ -104,7 +104,7 @@ export default function DownloadPage() {
               <div style={{ fontSize: 22, fontWeight: 800, letterSpacing: -0.6 }}>Mobile-first,<br />release preparation.</div>
             </div>
             {[['iOS', 'Release details to follow'], ['Android', 'Available on Google Play'], ['Availability', 'Nigeria']].map(([v, l], i) => (
-              <div key={i} style={{ padding: 20, background: '#FAFAFB', borderRadius: 14, border: `1px solid ${SC.hairline}` }}>
+              <div className="wf-platform-card" key={i} style={{ padding: 20, background: '#FAFAFB', borderRadius: 14, border: `1px solid ${SC.hairline}` }}>
                 <div style={{ fontSize: 18, fontWeight: 700 }}>{v}</div>
                 <div style={{ fontSize: 13, color: SC.muted, marginTop: 2 }}>{l}</div>
               </div>

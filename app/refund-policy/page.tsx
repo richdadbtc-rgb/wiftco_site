@@ -35,7 +35,7 @@ function PolicySection({ title, children }: { title: string; children: React.Rea
 
 export default function RefundPolicyPage() {
   return (
-    <div style={{ fontFamily: SC.font, color: SC.ink, background: '#fff' }}>
+    <div className="wf-public wf-document" style={{ fontFamily: SC.font, color: SC.ink, background: '#fff' }}>
       <Nav />
       <PageHeader eyebrow="LEGAL" title="Refund Policy" subtitle="How Wiftco handles failed, duplicated, reversed and otherwise eligible transactions." />
       <main style={{ padding: '72px 0 90px' }}><Container><div style={{ maxWidth: 850, margin: '0 auto' }}>

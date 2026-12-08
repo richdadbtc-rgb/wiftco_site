@@ -27,7 +27,7 @@ const sections = [
 
 export default function PrivacyPage() {
   return (
-    <div style={{ fontFamily: SC.font, color: SC.ink, background: '#fff' }}>
+    <div className="wf-public wf-document" style={{ fontFamily: SC.font, color: SC.ink, background: '#fff' }}>
       <Nav />
       <PageHeader eyebrow="LEGAL & PRIVACY" title="Your information. Your choice." subtitle="A clear explanation of what the Wiftco website collects, why we use it, and how you stay in control." />
       <main style={{ padding: '72px 0 90px' }}>

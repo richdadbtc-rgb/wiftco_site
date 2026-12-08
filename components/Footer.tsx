@@ -25,7 +25,7 @@ export default function Footer() {
       <div style={{ maxWidth: 1200, margin: '0 auto' }}>
         <div className="footer-grid" style={{ display: 'grid', gridTemplateColumns: '1.4fr repeat(4,1fr)', gap: 36 }}>
           <div>
-            <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', textDecoration: 'none' }}>
+            <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', textDecoration: 'none', background: '#fff', borderRadius: 16, padding: '10px 16px' }}>
               <img src="/swiftco-logo.png" alt="Wiftco" style={{ height: 38, width: 'auto' }} />
             </Link>
             <p style={{ maxWidth: 280, marginTop: 20, color: 'rgba(255,255,255,.66)', lineHeight: 1.65 }}>
