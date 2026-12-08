@@ -31,5 +31,5 @@ export const LINKS = {
   facebook: 'https://facebook.com/',
   instagram: 'https://www.instagram.com/wiftco/',
   linkedin: 'https://www.linkedin.com/in/wiftco-tech-294974215/',
-  tiktok: 'https://tiktok.com/',
+  tiktok: 'https://tiktok.com/@wiftco',
 } as const;
