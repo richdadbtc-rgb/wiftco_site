@@ -30,6 +30,6 @@ export const LINKS = {
   x: 'https://x.com/PIMALLMETRO',
   facebook: 'https://facebook.com/',
   instagram: 'https://instagram.com/',
-  linkedin: 'https://linkedin.com/',
+  linkedin: 'https://www.linkedin.com/in/wiftco-tech-294974215/',
   tiktok: 'https://tiktok.com/',
 } as const;
