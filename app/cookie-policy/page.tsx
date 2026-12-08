@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import Container from '@/components/Container';
@@ -6,11 +6,7 @@ import PageHeader from '@/components/PageHeader';
 import Link from 'next/link';
 import { SC } from '@/lib/tokens';
 
-export const metadata: Metadata = {
-  title: 'Cookie Policy — Wiftco',
-  description:
-    'How Wiftco uses cookies and similar technologies on the Wiftco website, and the choices you have to manage them.',
-};
+export const metadata = pageMetadata('/cookie-policy');
 
 const sections = [
   [

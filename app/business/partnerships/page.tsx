@@ -1,15 +1,11 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import Link from 'next/link';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import Container from '@/components/Container';
 import { IcoGlobe } from '@/components/icons';
 
-export const metadata: Metadata = {
-  title: 'Telecom & Technology Partnerships | Wiftco',
-  description: 'Explore telecom, carrier, eSIM, API and infrastructure partnership opportunities with Wiftco.',
-  alternates: { canonical: '/business/partnerships' },
-};
+export const metadata = pageMetadata('/business/partnerships');
 
 const needs = [
   ['Voice & Interconnect',['SIP connectivity','PSTN termination','Inbound voice','Caller-ID provisioning','Carrier routing']],

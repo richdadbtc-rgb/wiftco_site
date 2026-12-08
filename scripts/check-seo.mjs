@@ -1,0 +1,61 @@
+/** Read-only integration checks against a running Next production build. */
+import assert from 'node:assert/strict';
+const base = new URL(process.argv[2] || 'http://localhost:3108');
+const production = 'https://www.wiftco.com';
+const decode = value => value.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#x27;/g, "'");
+const attrs = tag => Object.fromEntries([...tag.matchAll(/([\w:-]+)="([^"]*)"/g)].map(m => [m[1], decode(m[2])]));
+const tags = (html, tag) => [...html.matchAll(new RegExp(`<${tag}\\b[^>]*>`, 'g'))].map(m => attrs(m[0]));
+const meta = (html, key) => tags(html, 'meta').filter(m => m.name === key || m.property === key);
+const one = (html, key) => { const values = meta(html, key); assert.equal(values.length, 1, `${key}: expected one tag`); return values[0].content; };
+const normalize = url => { const u = new URL(url); return `${u.origin}${u.pathname.replace(/\/$/, '')}`; };
+const get = async path => { const r = await fetch(new URL(path, base)); assert.equal(r.status, 200, path); return r.text(); };
+const xml = await get('/sitemap.xml');
+const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => decode(m[1]));
+assert.equal(new Set(urls).size, urls.length, 'Sitemap contains duplicates');
+assert.equal(urls.length, 18, 'Expected all 18 indexable public routes');
+assert(!urls.some(u => /\/admin|\/api\/|unsubscribe|\?/.test(u)), 'Private/parameter URLs in sitemap');
+const titles = new Set(); const descriptions = new Set(); const results = []; let shareImage;
+for (const url of urls) {
+  const path = new URL(url).pathname;
+  const html = await get(path);
+  const title = decode(html.match(/<title>([^<]+)<\/title>/)?.[1] || '');
+  const description = one(html, 'description');
+  assert(title.length >= 15 && title.length <= 70, `${path}: title length`);
+  assert(description.length >= 80 && description.length <= 190, `${path}: description length`);
+  assert(!titles.has(title), `${path}: duplicate title`); titles.add(title);
+  assert(!descriptions.has(description), `${path}: duplicate description`); descriptions.add(description);
+  const canonicals = tags(html, 'link').filter(l => l.rel === 'canonical');
+  assert.equal(canonicals.length, 1, `${path}: canonical count`);
+  assert.equal(normalize(canonicals[0].href), normalize(url), `${path}: canonical points at another page`);
+  assert.equal(one(html, 'og:title'), title, `${path}: social title mismatch`);
+  assert.equal(one(html, 'og:description'), description, `${path}: social description mismatch`);
+  assert.equal(normalize(one(html, 'og:url')), normalize(url), `${path}: social URL mismatch`);
+  assert.equal(one(html, 'twitter:card'), 'summary_large_image');
+  assert.equal(one(html, 'twitter:title'), title);
+  assert.equal((html.match(/<h1\b/g) || []).length, 1, `${path}: main heading count`);
+  assert(!/noindex/.test(one(html, 'robots')), `${path}: public page blocked`);
+  const image = one(html, 'og:image'); assert.equal(new URL(image).origin, production); shareImage ||= image;
+  assert.equal(one(html, 'og:image:width'), '1200'); assert.equal(one(html, 'og:image:height'), '630');
+  const schemas = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
+  const graph = schemas.flatMap(s => s['@graph'] || [s]);
+  const organization = graph.find(s => s['@type'] === 'Organization');
+  assert.equal(organization?.url, production); assert.equal(organization?.sameAs.length, 4);
+  assert(organization.sameAs.every(u => !['https://facebook.com/', 'https://linkedin.com/', 'https://instagram.com/', 'https://tiktok.com/'].includes(u)));
+  assert(graph.some(s => s['@type'] === 'WebSite'), `${path}: website schema missing`);
+  results.push({ path, title, canonical: canonicals[0].href });
+}
+for (const path of ['/admin/login', '/unsubscribe']) {
+  const r = await fetch(new URL(path, base)); const html = await r.text();
+  assert(/noindex/.test(r.headers.get('x-robots-tag') || ''), `${path}: noindex header missing`);
+  assert(/noindex/.test(one(html, 'robots')), `${path}: noindex meta missing`);
+}
+const api = await fetch(new URL('/api/seo-check-does-not-exist', base));
+assert(/noindex/.test(api.headers.get('x-robots-tag') || ''), 'API noindex header missing');
+const legacy = await fetch(new URL('/terms', base), { redirect: 'manual' });
+assert.equal(legacy.status, 308); assert(legacy.headers.get('location')?.endsWith('/terms-of-service'));
+const robots = await get('/robots.txt');
+assert(robots.includes(`Sitemap: ${production}/sitemap.xml`)); assert(robots.includes('Disallow: /admin')); assert(robots.includes('Disallow: /api/'));
+const imageURL = new URL(shareImage); const response = await fetch(new URL(imageURL.pathname + imageURL.search, base));
+assert.equal(response.status, 200); assert(response.headers.get('content-type')?.startsWith('image/png'));
+const png = Buffer.from(await response.arrayBuffer()); assert.equal(png.readUInt32BE(16), 1200); assert.equal(png.readUInt32BE(20), 630);
+console.log(JSON.stringify({ publicPages: results.length, privatePagesNoindex: 2, apiNoindex: true, legacyRedirect: true, shareImage: '1200x630 PNG', results }, null, 2));

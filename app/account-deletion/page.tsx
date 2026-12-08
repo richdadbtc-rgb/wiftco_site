@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import Link from 'next/link';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
@@ -6,10 +6,7 @@ import Container from '@/components/Container';
 import PageHeader from '@/components/PageHeader';
 import { SC } from '@/lib/tokens';
 
-export const metadata: Metadata = {
-  title: 'Request Account Deletion — Wiftco',
-  description: 'Request deletion of your Wiftco account and associated personal data.',
-};
+export const metadata = pageMetadata('/account-deletion');
 
 const deletionEmail = 'mailto:support@wiftco.com?subject=Wiftco%20account%20deletion%20request&body=Hello%20Wiftco%20Privacy%20Team%2C%0A%0AI%20want%20to%20delete%20my%20Wiftco%20account%20and%20associated%20personal%20data.%0A%0AAccount%20email%3A%20%0AWiftco%20ID%20(optional)%3A%20%0A%0APlease%20tell%20me%20the%20next%20verification%20step.%0A%0AThank%20you.';
 

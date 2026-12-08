@@ -1,5 +1,6 @@
-import type {Metadata} from 'next'; import EditorialPage from '@/components/EditorialPage';
-export const metadata:Metadata={title:'Wiftco Product | Messaging, Calling & Connectivity',description:'Explore the Wiftco communication, connectivity and digital-service experience.'};
+import { pageMetadata } from '@/lib/seo';
+import EditorialPage from '@/components/EditorialPage';
+export const metadata = pageMetadata('/features');
 export default function Page(){return <EditorialPage eyebrow="PRODUCT" title="One experience, built around connection." intro="Wiftco brings communication, connectivity and everyday digital services into a clear, modern mobile experience. Product status is shown plainly." items={[
 {title:'Conversations without friction.',body:'Message Wiftco users through a modern, responsive communication experience.',tag:'Built'},
 {title:'Voice and video, built in.',body:'Internet-based voice and video calling is integrated directly into the Wiftco experience.',tag:'Built'},

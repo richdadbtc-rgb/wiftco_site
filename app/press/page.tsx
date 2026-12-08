@@ -1,5 +1,6 @@
-import type {Metadata} from 'next'; import EditorialPage from '@/components/EditorialPage';
-export const metadata:Metadata={title:'Press & Media | Wiftco',description:'Media enquiries, product information and Wiftco brand resources.'};
+import { pageMetadata } from '@/lib/seo';
+import EditorialPage from '@/components/EditorialPage';
+export const metadata = pageMetadata('/press');
 export default function Page(){return <EditorialPage eyebrow="PRESS & MEDIA" title="Wiftco information for media." intro="For media enquiries, accurate product-stage information or Wiftco brand resources, contact our team directly. We do not list coverage that cannot be independently verified." items={[
 {title:'Product information',body:'Request an up-to-date overview of Wiftco’s application, communication vision and current product status.'},
 {title:'Leadership enquiries',body:'Interview and company-information requests are reviewed individually.'},

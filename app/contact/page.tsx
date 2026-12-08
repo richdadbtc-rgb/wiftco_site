@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import Container from '@/components/Container';
@@ -6,11 +6,7 @@ import PageHeader from '@/components/PageHeader';
 import { BUSINESS } from '@/lib/business';
 import { SC } from '@/lib/tokens';
 
-export const metadata: Metadata = {
-  title: 'Contact Us | Wiftco',
-  description: 'Contact Wiftco Tech Services for customer support and business enquiries.',
-  alternates: { canonical: '/contact' },
-};
+export const metadata = pageMetadata('/contact');
 
 const details = [
   ['Business name', BUSINESS.legalName],

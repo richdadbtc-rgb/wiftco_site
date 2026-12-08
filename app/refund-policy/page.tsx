@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import Container from '@/components/Container';
@@ -6,11 +6,7 @@ import PageHeader from '@/components/PageHeader';
 import { BUSINESS } from '@/lib/business';
 import { SC } from '@/lib/tokens';
 
-export const metadata: Metadata = {
-  title: 'Refund Policy | Wiftco',
-  description: "Read Wiftco's refund policy for failed transactions, duplicate payments, airtime, data and bill payment services.",
-  alternates: { canonical: '/refund-policy' },
-};
+export const metadata = pageMetadata('/refund-policy');
 
 const eligible = [
   'A payment was successfully debited but the requested service was not delivered.',

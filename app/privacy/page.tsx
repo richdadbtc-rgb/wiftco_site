@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import Container from '@/components/Container';
@@ -6,10 +6,7 @@ import PageHeader from '@/components/PageHeader';
 import Link from 'next/link';
 import { SC } from '@/lib/tokens';
 
-export const metadata: Metadata = {
-  title: 'Privacy Policy — Wiftco',
-  description: 'How Wiftco collects, uses, protects, and manages your personal information.',
-};
+export const metadata = pageMetadata('/privacy');
 
 const sections = [
   ['1. Who we are', 'Wiftco provides communications, connectivity, wallet and related digital services. This notice applies to the Wiftco website, waitlist and launch-update emails. The mobile app may present additional notices when a feature needs other information.'],

@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import Link from 'next/link';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
@@ -8,16 +8,7 @@ import { BUSINESS } from '@/lib/business';
 import { SC } from '@/lib/tokens';
 import styles from './page.module.css';
 
-export const metadata: Metadata = {
-  title: 'Terms of Service — Wiftco',
-  description: 'Terms for Wiftco accounts, communications, wallet funding, bill payments, Ben assistance and related digital services.',
-  alternates: { canonical: '/terms-of-service' },
-  openGraph: {
-    title: 'Terms of Service — Wiftco',
-    description: 'Understand your responsibilities and rights when using Wiftco.',
-    url: '/terms-of-service',
-  },
-};
+export const metadata = pageMetadata('/terms-of-service');
 
 type LegalSection = { id: string; title: string; paragraphs: string[] };
 

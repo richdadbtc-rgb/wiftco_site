@@ -1,5 +1,6 @@
-import type {Metadata} from 'next'; import EditorialPage from '@/components/EditorialPage';
-export const metadata:Metadata={title:'About Wiftco',description:'Wiftco is a Nigerian technology company building a unified digital communications experience.'};
+import { pageMetadata } from '@/lib/seo';
+import EditorialPage from '@/components/EditorialPage';
+export const metadata = pageMetadata('/about');
 export default function Page(){return <EditorialPage eyebrow="ABOUT WIFTCO" title="A simpler digital experience for everyday life." intro="Wiftco Tech Services is a Nigerian technology company developing digital platforms that simplify access to communication, payments and everyday digital services. Our Wiftco mobile application allows users to access services such as airtime and mobile data purchases, bill payments, digital communication features and other technology-enabled services." items={[
 {title:'Our mission',body:'Make communication and digital connectivity feel coherent, accessible and beautifully simple.'},
 {title:'Available on Android',body:'The Wiftco mobile app is available on Google Play through our Early Access release while we continue testing and improving the experience.'},
