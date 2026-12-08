@@ -408,3 +408,28 @@ button {
 .wf-careers-page .wf-custom-hero button { color:#fff !important;border-color:#ffffff80 !important;border-radius:100px !important; }
 .wf-partnership-page .vision-section h2 { font-size:clamp(32px,3.8vw,48px);line-height:1.1;letter-spacing:-1.3px;margin:18px 0; }
 .wf-partnership-page .vision-section p { font-size:17px;line-height:1.7;color:#eee4ff; }
+
+/* Shared motion: compositor-friendly movement, with static fallbacks. */
+@keyframes wfArtworkDrift {
+  0%,100% { translate:0 0; }
+  50% { translate:0 -7px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .wf-home .wf-hero-art,.wf-public .wf-inner-photo { animation:wfArtworkDrift 9s ease-in-out infinite; }
+  .wf-public .wf-header-icon svg { animation:wfArtworkDrift 7s ease-in-out infinite; }
+  :is(.wf-home,.wf-public) :is(.wf-icon svg,.wf-button,.wf-nav-download,.wf-role-row,.wf-platform-card,.wf-topic-card,.wf-blog-card,.wf-info-card,.wf-service-card,.partner-card) {
+    transition:translate .25s ease,scale .25s ease,box-shadow .25s ease,border-color .25s ease;
+  }
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  :is(.wf-home,.wf-public) :is(.wf-info-card,.wf-service-card,.wf-blog-card,.wf-topic-card,.wf-platform-card,.wf-role-row,.partner-card):hover {
+    translate:0 -4px;box-shadow:0 18px 38px #38146c10;
+  }
+  :is(.wf-home,.wf-public) :is(article,.wf-topic-card):hover .wf-icon svg { scale:1.08; }
+  .wf-nav-download:hover { translate:0 -2px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  :is(.wf-home,.wf-public) *, :is(.wf-home,.wf-public) *::before, :is(.wf-home,.wf-public) *::after {
+    animation:none !important;transition:none !important;scroll-behavior:auto !important;
+  }
+}
