@@ -34,7 +34,7 @@ export default function SmoothMotion() {
           '.wf-duo > article', '.wf-control > div', '.wf-download > .wf-wrap',
           '.wf-info-card', '.wf-small-cta > .wf-container',
           '.wf-blog-feature', '.wf-blog-card', '.wf-value-card', '.wf-role-row',
-          '.wf-topic-card', '.wf-platform-card', '.wf-newsletter-grid',
+          '.wf-topic-card', '.wf-platform-card', '.wf-newsletter-grid', '.wf-provider',
           '.wf-document main > .wf-container',
           '.section-heading', '.partner-card', '.capability-grid > span',
           '.people-hero', '.feature-card', '.early-card',

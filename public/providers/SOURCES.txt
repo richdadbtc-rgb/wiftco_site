@@ -1,0 +1,18 @@
+Provider logos identify the third-party services used by Wiftco.
+Displayed in original colours and proportions. No logo was redrawn or recoloured.
+
+Prembly: exact logo SVG decoded from the official website navigation bundle.
+https://www.prembly.com/assets/index-DeRGDtEY.js (const V)
+Retrieved 8 December 2026.
+
+Paybeta: original transparent logo from the official website.
+https://www.paybeta.ng/img/logo.png
+Retrieved 8 December 2026.
+
+Paystack: logo SVG from Wikimedia Commons (PD-textlogo; trademark remains).
+https://commons.wikimedia.org/wiki/File:Paystack_Logo.svg
+Official brand guidance reviewed: https://paystack.com/brand
+The official asset CDN was inaccessible in this environment.
+Retrieved 8 December 2026.
+
+The section describes service roles, not sponsorship or formal strategic partnership.

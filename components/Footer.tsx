@@ -4,6 +4,7 @@ import type React from 'react';
 import Link from 'next/link';
 import { LINKS } from '@/lib/tokens';
 import { BUSINESS } from '@/lib/business';
+import ServiceProviders from '@/components/ServiceProviders';
 
 const columns = [
   ['Product', [['Messages', '/features'], ['Calls', '/features'], ['Connectivity', '/features#connectivity'], ['Wallet', '/features'], ['Ben', '/features'], ['Feed', '/features']]],
@@ -21,6 +22,8 @@ const storeButtonStyle: React.CSSProperties = {
 
 export default function Footer() {
   return (
+    <>
+    <ServiceProviders />
     <footer style={{ background: '#171329', color: '#fff', padding: '72px 24px 34px' }}>
       <div style={{ maxWidth: 1200, margin: '0 auto' }}>
         <div className="footer-grid" style={{ display: 'grid', gridTemplateColumns: '1.4fr repeat(4,1fr)', gap: 36 }}>
@@ -113,5 +116,6 @@ export default function Footer() {
         @media(max-width:480px){.footer-store-buttons{flex-direction:column}}
       `}</style>
     </footer>
+    </>
   );
 }
