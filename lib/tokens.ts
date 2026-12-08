@@ -29,7 +29,7 @@ export const LINKS = {
   playStore: 'https://play.google.com/store/apps/details?id=com.wiftco.app',
   x: 'https://x.com/PIMALLMETRO',
   facebook: 'https://facebook.com/',
-  instagram: 'https://instagram.com/',
+  instagram: 'https://www.instagram.com/wiftco/',
   linkedin: 'https://www.linkedin.com/in/wiftco-tech-294974215/',
   tiktok: 'https://tiktok.com/',
 } as const;
