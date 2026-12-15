@@ -1,5 +1,5 @@
 'use client';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import Container from '@/components/Container';
@@ -11,6 +11,12 @@ import { useResponsive } from '@/lib/useResponsive';
 export default function DownloadPage() {
   const { isMobile } = useResponsive();
   const [iosNotice, setIosNotice] = useState(false);
+  const [referral, setReferral] = useState('');
+  const [copyStatus, setCopyStatus] = useState('');
+  useEffect(() => {
+    const code = new URLSearchParams(window.location.search).get('ref') || '';
+    if (/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(code)) setReferral(code);
+  }, []);
 
   return (
     <div className="wf-public wf-download-page" style={{ fontFamily: SC.font, color: SC.ink }}>
@@ -36,6 +42,17 @@ export default function DownloadPage() {
               <p style={{ marginTop: 24, fontSize: 18, color: 'rgba(255,255,255,0.75)', maxWidth: 480, lineHeight: 1.55 }}>
                 Download Wiftco for Android through Google Play Early Access, or join our update list for product news and future release announcements.
               </p>
+
+              {referral && <section aria-label="Your invitation" style={{ padding: 20, borderRadius: 20, background: 'rgba(255,255,255,.12)', marginTop: 24 }}>
+                <h2 style={{ fontSize: 22, marginTop: 0 }}>A friend invited you to Wiftco</h2>
+                <p>Install Wiftco, create your account, then open W Points and paste this invitation before completing KYC verification. Your friend earns 10 W Points once you verify.</p>
+                <code style={{ overflowWrap: 'anywhere' }}>{referral}</code>
+                <div style={{ marginTop: 16 }}><button type="button" onClick={async () => {
+                  try { await navigator.clipboard.writeText(`https://www.wiftco.com/download?ref=${referral}`); setCopyStatus('Invitation copied'); }
+                  catch { setCopyStatus('Could not copy. Select and copy the code above.'); }
+                }} style={{ padding: '12px 20px', borderRadius: 999, background: '#fff', color: '#4912ae', border: 0, cursor: 'pointer', fontWeight: 700 }}>Copy invitation</button></div>
+                <p role="status">{copyStatus}</p>
+              </section>}
 
               {/* Email capture */}
               <div style={{ marginTop: 36, maxWidth: 460 }}>
