@@ -1,16 +1,20 @@
 'use client';
 
 import OutreachFields from './OutreachFields';
+import SupportInbox from './SupportInbox';
+import DashboardOverview from './DashboardOverview';
+import AdminIcon from './AdminIcon';
 
 import Image from 'next/image';
 import EmailBody from './EmailBody';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 
 type AnyRow = Record<string, any>;
 type Session = { email: string; first_name: string; last_name: string; is_superuser: boolean };
 const sections = [
   ['dashboard','Dashboard','⌂',''],
+  ['support','Live support','?','CUSTOMER CARE'],
   ['users','Users','♙','MANAGEMENT'], ['kyc','KYC Verification','◇',''], ['subscribers','Email Subscribers','✉',''], ['campaigns','Email Campaigns','⚡',''],
   ['wallets','Wallets','▣','SERVICES'], ['transactions','Transactions','↔',''], ['esims','eSIM Management','◉',''], ['telecom','Telecom','⌁',''],
   ['partnerships','Overview','◆','PARTNERSHIPS'], ['companies','Companies','▦',''], ['contacts','Contacts','♙',''], ['outreach','Outreach','✉',''], ['templates','Templates','▤',''], ['followups','Follow-ups','◷',''], ['documents','Documents','▧',''], ['partnership_settings','Settings','⚙',''],
@@ -18,14 +22,14 @@ const sections = [
   ['inbox','Inbox','▰',''], ['delivery_events','Delivery Events','✓',''],
   ['posts','Feed Posts','▤','SOCIAL'], ['comments','Comments','☵',''], ['reactions','Reactions','☆',''],
   ['messages','Messages','▰','COMMUNICATION'],
-  ['admins','Admins','♟','SYSTEM'], ['roles','Roles & Permissions','⬡',''], ['support','Support','?',''], ['audit','Audit Logs','▧',''],
+  ['admins','Admins','♟','SYSTEM'], ['roles','Roles & Permissions','⬡',''], ['audit','Audit Logs','▧',''],
 ];
 const sectionInfo: Record<string,[string,string]> = {
   users:['Users','Review accounts, verification and access'], wallets:['Wallets','Monitor customer wallet balances'],
   transactions:['Transactions','Track all wallet activity'], esims:['eSIM Management','Monitor customer eSIMs'],
   kyc:['KYC Verification','Review verification status without exposing sensitive identity numbers'], subscribers:['Email Subscribers','Manage launch and product update subscribers'], campaigns:['Email Campaigns','Monitor marketing campaign delivery'], telecom:['Telecom operations','Live provider and calling health'],
   partnerships:['Partnerships','Manage the telecom outreach pipeline'], marketing:['Marketing','Subscribers and email campaign delivery'],
-  companies:['Partnership Companies','Track prospective and active partners'], contacts:['Partnership Contacts','Manage partner contacts'], outreach:['Partnership Outreach','Compose, send and track partnership emails'], templates:['Email Templates','Manage partnership outreach templates'], followups:['Follow-ups','Track upcoming partnership actions'], documents:['Partnership Documents','Review shared partnership materials'], partnership_settings:['Partnership Settings','Configure outreach sender details'], wave1:['Nigeria Telecom Partnerships — Wave 1','Review every personalized draft before any email is sent'], inbox:['Partnership Inbox','Read replies received through Resend'], delivery_events:['Delivery Events','Track delivered, delayed, bounced and failed messages'], posts:['Feed Posts','Moderate social feed posts'], comments:['Comments','Review user comments'], reactions:['Reactions','Monitor feed reactions'], messages:['Messages','Review platform messaging activity'], admins:['Administrators','Review staff accounts'], roles:['Roles & Permissions','Review administrator permission groups'], support:['Support','Resolve customer support requests'], audit:['Audit logs','Review administrator actions'],
+  companies:['Partnership Companies','Track prospective and active partners'], contacts:['Partnership Contacts','Manage partner contacts'], outreach:['Partnership Outreach','Compose, send and track partnership emails'], templates:['Email Templates','Manage partnership outreach templates'], followups:['Follow-ups','Track upcoming partnership actions'], documents:['Partnership Documents','Review shared partnership materials'], partnership_settings:['Partnership Settings','Configure outreach sender details'], wave1:['Nigeria Telecom Partnerships — Wave 1','Review every personalized draft before any email is sent'], inbox:['Partnership Inbox','Read replies received through Resend'], delivery_events:['Delivery Events','Track delivered, delayed, bounced and failed messages'], posts:['Feed Posts','Moderate social feed posts'], comments:['Comments','Review user comments'], reactions:['Reactions','Monitor feed reactions'], messages:['Messages','Review platform messaging activity'], admins:['Administrators','Review staff accounts'], roles:['Roles & Permissions','Review administrator permission groups'], support:['Live support','Customer conversations, handled by your team'], audit:['Audit logs','Review administrator actions'],
 };
 
 async function api(path: string, init?: RequestInit) {
@@ -70,12 +74,20 @@ export default function AdminDashboard() {
   const [crm,setCrm] = useState<any>(null);
   const [newMailNotice,setNewMailNotice] = useState('');
   const [unreadMail,setUnreadMail] = useState(0);
+  const [unreadSupport,setUnreadSupport] = useState(0), [supportRefresh,setSupportRefresh] = useState(0);
+  const loadGeneration=useRef(0), adminMounted=useRef(true);
+  const navigationRef=useRef<HTMLElement>(null), menuButtonRef=useRef<HTMLButtonElement>(null);
+  const navigate=useCallback((next:string)=>{setSection(next);setSearch('');setMenu(false);window.history.replaceState(null,'',`/admin#${next}`)},[]);
+  const expireSession=useCallback(()=>{if(!adminMounted.current)return;setData(null);setCrm(null);setSession(null);setUnreadSupport(0);router.replace('/admin/login')},[router]);
+  const refreshSupportSummary=useCallback(async()=>{try{const result=await api('support/summary');if(adminMounted.current)setUnreadSupport(Number(result.unread||0))}catch(reason:any){if(reason.message==='SESSION_EXPIRED')expireSession()}},[expireSession]);
 
   const load = useCallback(async () => {
+    const generation=++loadGeneration.current;
     setLoading(true); setError('');
     try {
       let result:any;
       if (section === 'dashboard') result = await api('overview');
+      else if (section === 'support') result = [];
       else if (section === 'telecom') {
         const resources = ['system-health','metrics','calls','providers','numbers','assignments','cdrs','rates','webhook-events','fraud-alerts'];
         const values = await Promise.all(resources.map(p => api(`telecom/${p}`)));
@@ -84,17 +96,35 @@ export default function AdminDashboard() {
       else if (['partnerships','companies','contacts','outreach','templates','followups','documents','partnership_settings','wave1','inbox','delivery_events'].includes(section)) {
         const partnership = await api('partnerships');
         const key = section === 'outreach' ? 'emails' : section === 'partnership_settings' ? 'settings' : section === 'wave1' ? 'campaign_members' : section;
-        setCrm(partnership); setUnreadMail((partnership.inbox||[]).filter((row:AnyRow)=>!row.is_read).length); result = section === 'partnerships' ? partnership : partnership[key];
+        if(generation===loadGeneration.current){setCrm(partnership);setUnreadMail((partnership.inbox||[]).filter((row:AnyRow)=>!row.is_read).length)} result = section === 'partnerships' ? partnership : partnership[key];
       } else if (['posts','comments','reactions','messages'].includes(section)) result = (await api('content'))[section];
       else if (section === 'admins') result = await api(`users?status=staff&search=${encodeURIComponent(search)}`);
       else result = await api(`${section}${['users','kyc','wallets','transactions','esims','audit'].includes(section) ? `?search=${encodeURIComponent(search)}` : ''}`);
-      setData(result);
-    } catch (reason:any) { if (reason.message === 'SESSION_EXPIRED') router.replace('/admin/login'); else setError(reason.message); }
-    finally { setLoading(false); }
-  },[section,search,router]);
+      if(generation===loadGeneration.current){setData(result);if(section==='dashboard')setUnreadSupport(Number(result?.metrics?.unread_support||0))}
+    } catch (reason:any) { if(generation===loadGeneration.current){if (reason.message === 'SESSION_EXPIRED') expireSession(); else setError(reason.message)} }
+    finally { if(generation===loadGeneration.current)setLoading(false); }
+  },[section,search,router,expireSession]);
 
   useEffect(() => { fetch('/api/admin/auth/session').then(async r => { if (!r.ok) throw 0; setSession(await r.json()); }).catch(() => router.replace('/admin/login')); },[router]);
   useEffect(() => { const timer=setTimeout(load, search ? 300 : 0); return () => clearTimeout(timer); },[load,search]);
+  useEffect(()=>{adminMounted.current=true;const id=window.location.hash.slice(1);if(sections.some(row=>row[0]===id))setSection(id);return()=>{adminMounted.current=false;loadGeneration.current++}},[]);
+  useEffect(()=>{if(!session)return;void refreshSupportSummary();const timer=setInterval(()=>{if(document.visibilityState==='visible')void refreshSupportSummary()},15000);return()=>clearInterval(timer)},[session,refreshSupportSummary]);
+  useEffect(()=>{
+    if(!menu)return;
+    const previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';
+    navigationRef.current?.querySelector<HTMLButtonElement>('button.active')?.focus();
+    const close=(event:KeyboardEvent)=>{
+      if(event.key==='Escape'){event.preventDefault();setMenu(false)}
+      if(event.key==='Tab'){
+        const buttons=Array.from(navigationRef.current?.querySelectorAll<HTMLButtonElement>('button:not([disabled])')||[]).filter(button=>button.offsetParent!==null);
+        if(!buttons.length)return;
+        if(event.shiftKey&&document.activeElement===buttons[0]){event.preventDefault();buttons.at(-1)?.focus()}
+        else if(!event.shiftKey&&document.activeElement===buttons.at(-1)){event.preventDefault();buttons[0].focus()}
+      }
+    };
+    window.addEventListener('keydown',close);
+    return()=>{window.removeEventListener('keydown',close);document.body.style.overflow=previousOverflow;menuButtonRef.current?.focus()};
+  },[menu]);
   useEffect(() => {
     if(section!=='inbox') return;
     let knownIds = new Set((Array.isArray(data)?data:[]).map((row:AnyRow)=>String(row.id)));
@@ -133,26 +163,24 @@ export default function AdminDashboard() {
   async function logout() { await fetch('/api/admin/auth/logout',{method:'POST'}); router.replace('/admin/login'); router.refresh(); }
   async function toggleUser(row:AnyRow) { await api(`users/${row.id}`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({is_active:!row.active})}); load(); }
 
-  const title = section === 'dashboard' ? ['Dashboard',`Welcome back, ${session?.first_name || 'Admin'}. Here’s what’s happening with Wiftco.`] : sectionInfo[section];
+  const title = section === 'dashboard' ? ['Dashboard','Accounts, payments and customer conversations in one place.'] : sectionInfo[section];
   return <main className="admin-shell">
-    <aside className={`admin-sidebar ${menu?'open':''}`}>
-      <div className="sidebar-brand"><Image src="/wiftco%20icon.png" alt="" width={38} height={38}/><strong>Wiftco<span>Admin</span></strong><button onClick={()=>setMenu(false)}>×</button></div>
-      <nav>{sections.map(([id,label,icon,group])=><div key={id}>{group&&<small>{group}</small>}<button className={section===id?'active':''} onClick={()=>{setSection(id);setSearch('');setMenu(false)}}><i>{icon}</i>{label}{id==='inbox'&&unreadMail>0&&<span className="mail-badge">{unreadMail}</span>}<em>›</em></button></div>)}</nav>
-      <div className="system-online"><i/> System online</div>
+    <aside ref={navigationRef} id="admin-navigation" className={`admin-sidebar ${menu?'open':''}`}>
+      <div className="sidebar-brand"><Image src="/wiftco%20icon.png" alt="" width={38} height={38}/><strong>Wiftco<span>Operations workspace</span></strong><button aria-label="Close navigation" onClick={()=>setMenu(false)}>×</button></div>
+      <nav>{sections.map(([id,label,icon,group])=><div key={id}>{group&&<small>{group}</small>}<button className={section===id?'active':''} aria-current={section===id?'page':undefined} onClick={()=>navigate(id)}><i><AdminIcon name={id==='dashboard'?'dashboard':id==='support'?'support':id==='users'?'users':id==='wallets'?'wallet':id==='transactions'?'transactions':['inbox','outreach','campaigns'].includes(id)?'mail':id==='kyc'?'shield':'dashboard'}/></i>{label}{id==='support'&&unreadSupport>0&&<span className="mail-badge">{unreadSupport}</span>}{id==='inbox'&&unreadMail>0&&<span className="mail-badge">{unreadMail}</span>}<em>›</em></button></div>)}</nav>
+      <div className="workspace-footer"><AdminIcon name="shield"/><span>Wiftco admin workspace</span></div>
     </aside>
-    <section className="admin-main">
-      <header className="admin-topbar"><button className="menu-button" onClick={()=>setMenu(true)}>☰</button><div className="global-search">⌕ <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search current section…" /></div><div className="admin-identity"><span><b>{session?.first_name || 'Admin'} {session?.last_name}</b><small>{session?.is_superuser?'Super Admin':'Administrator'}</small></span><div className="avatar">{session?.first_name?.[0] || 'A'}</div><button onClick={logout}>Log out</button></div></header>
-      <div className="admin-content"><div className="page-heading"><div><h1>{title?.[0]}</h1><p>{title?.[1]}</p></div><button className="refresh" onClick={load}>↻ Refresh</button></div>{newMailNotice&&section==='inbox'&&<button className="new-mail-notice" onClick={()=>setNewMailNotice('')}>✉ {newMailNotice}<span>×</span></button>}
-        {loading ? <div className="loading-grid">{[1,2,3,4].map(i=><i key={i}/>)}</div> : error ? <div className="error-panel"><b>Could not load this section</b><span>{error}</span><button onClick={load}>Try again</button></div> : section==='dashboard' ? <Dashboard data={data}/> : <Section section={section} data={data} crm={crm} reload={section==='inbox'?refreshMailbox:load} toggleUser={toggleUser}/>}
+    {menu&&<button className="admin-menu-scrim" aria-label="Close navigation" onClick={()=>setMenu(false)}/>}<section className="admin-main">
+      <header className="admin-topbar"><button ref={menuButtonRef} className="menu-button" aria-label="Open navigation" aria-controls="admin-navigation" aria-expanded={menu} onClick={()=>setMenu(true)}><AdminIcon name="menu"/></button><div className="global-search"><AdminIcon name="search"/> <input aria-label="Search current section" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search current section…" /></div><button className="admin-support-shortcut" aria-label={`Open live support, ${unreadSupport} unread conversations`} onClick={()=>navigate('support')}><AdminIcon name="support"/><span>Support</span>{unreadSupport>0&&<b>{unreadSupport}</b>}</button><div className="admin-identity"><span><b>{session?.first_name || 'Admin'} {session?.last_name}</b><small>{session?.is_superuser?'Super Admin':'Administrator'}</small></span><div className="avatar">{session?.first_name?.[0] || 'A'}</div><button onClick={logout}>Log out</button></div></header>
+      <div className="admin-content"><div className="page-heading"><div><h1>{title?.[0]}</h1><p>{title?.[1]}</p></div><button className="refresh" aria-label="Refresh current section" onClick={()=>section==='support'?(setSupportRefresh(value=>value+1),void refreshSupportSummary()):void load()}><AdminIcon name="refresh"/><span>Refresh</span></button></div>{newMailNotice&&section==='inbox'&&<button className="new-mail-notice" onClick={()=>setNewMailNotice('')}>✉ {newMailNotice}<span>×</span></button>}
+        {section==='support'?<SupportInbox search={search} refreshKey={supportRefresh} onSummaryChange={refreshSupportSummary} onSessionExpired={expireSession}/>:loading ? <div className="loading-grid">{[1,2,3,4].map(i=><i key={i}/>)}</div> : error ? <div className="error-panel"><b>Could not load this section</b><span>{error}</span><button onClick={load}>Try again</button></div> : section==='dashboard' ? <Dashboard data={data} firstName={session?.first_name||''} onNavigate={navigate}/> : <Section section={section} data={data} crm={crm} reload={section==='inbox'?refreshMailbox:load} toggleUser={toggleUser}/>}
       </div>
     </section>
   </main>;
 }
 
-function Dashboard({data}:{data:any}) {
-  const m=data?.metrics||{}; const cards=[['Total users',m.total_users,'♙','violet'],['Active users',m.active_users,'✓','green'],['Wallet balance',m.wallet_balance,'▣','blue'],['Transactions',m.transactions,'⇄','orange'],['Active eSIMs',m.active_esims,'▤','pink']];
-  return <><div className="metric-grid">{cards.map(([label,value,icon,color])=><article className="metric-card" key={String(label)}><div><span>{label}</span><strong>{label==='Wallet balance'?display(value,'balance'):Number(value||0).toLocaleString()}</strong><small>Live system total</small></div><i className={String(color)}>{icon}</i></article>)}</div>
-  <div className="dashboard-grid"><article className="panel wide"><PanelTitle title="Recent users" subtitle={`${m.verified_users||0} verified accounts`}/><DataTable rows={data.recent_users||[]}/></article><article className="panel"><PanelTitle title="System snapshot"/><div className="snapshot"><div><b>{m.open_support||0}</b><span>Open support</span></div><div><b>{m.partnership_prospects||0}</b><span>Partnership leads</span></div><div><b>{m.marketing_subscribers||0}</b><span>Subscribers</span></div><div><b>{display(m.transaction_volume,'volume')}</b><span>Transaction volume</span></div></div></article><article className="panel full"><PanelTitle title="Recent transactions"/><DataTable rows={data.recent_transactions||[]}/></article></div></>;
+function Dashboard({data,firstName,onNavigate}:{data:any,firstName:string,onNavigate:(section:string)=>void}) {
+  return <DashboardOverview data={data} firstName={firstName} onNavigate={onNavigate} usersTable={<DataTable rows={data?.recent_users||[]}/>} transactionsTable={<DataTable rows={data?.recent_transactions||[]}/>}/>;
 }
 function PanelTitle({title,subtitle}:{title:string,subtitle?:string}) { return <div className="panel-title"><div><h2>{title}</h2>{subtitle&&<span>{subtitle}</span>}</div></div>; }
 function Section({section,data,crm,reload,toggleUser}:{section:string,data:any,crm:any,reload:()=>void,toggleUser:(r:AnyRow)=>void}) {
